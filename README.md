@@ -11,3 +11,8 @@ npm run dev
 ## Configurar
 - `src/data/config.js`: marca y número de WhatsApp
 - `src/data/sistemas.js`: fichas de los sistemas
+
+## Consultas (Supabase)
+1. Ejecuta `supabase/consultas.sql` en el SQL Editor.
+2. Copia `.env.example` como `.env` y completa la URL y la clave pública.
+3. Reinicia `npm run dev`. Las consultas se ven en Table Editor > consultas.

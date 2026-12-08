@@ -1,3 +1,4 @@
+import FormularioConsulta from '../components/FormularioConsulta.jsx'
 import { useState } from 'react'
 import TarjetaSistema from '../components/TarjetaSistema.jsx'
 import { enlaceConsulta } from '../data/config.js'
@@ -37,6 +38,8 @@ export default function Inicio() {
           {visibles.map((s) => <TarjetaSistema key={s.id} {...s} />)}
         </div>
       </section>
+
+      <FormularioConsulta />
     </>
   )
 }

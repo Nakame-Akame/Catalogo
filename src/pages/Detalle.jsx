@@ -1,3 +1,4 @@
+import FormularioConsulta from '../components/FormularioConsulta.jsx'
 import { enlaceConsulta } from '../data/config.js'
 
 export default function Detalle({ sistema }) {
@@ -44,6 +45,8 @@ export default function Detalle({ sistema }) {
          className="mt-10 inline-block rounded-lg bg-blue-700 px-6 py-3 font-medium text-white hover:bg-blue-800">
         Consultar por este sistema
       </a>
+
+      <FormularioConsulta key={nombre} sistemaInicial={nombre} />
     </article>
   )
 }
