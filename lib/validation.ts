@@ -54,3 +54,26 @@ export type SistemaDatos = z.output<typeof sistemaSchema>;
 export type ResultadoGuardado =
   | { ok: true; slug: string }
   | { ok: false; error: string; campos?: Record<string, string[] | undefined> };
+
+export const consultaSchema = z.object({
+  nombre: z.string().trim().min(2, "Escribe tu nombre.").max(100, "Máximo 100 caracteres."),
+  empresa: z
+    .string()
+    .trim()
+    .max(100, "Máximo 100 caracteres.")
+    .transform((v) => (v === "" ? null : v)),
+  telefono: z
+    .string()
+    .trim()
+    .min(6, "Escribe un teléfono o WhatsApp válido.")
+    .max(30, "Teléfono demasiado largo.")
+    .regex(/^[0-9+()\-\s.]+$/, "Usa solo números, espacios, + y guiones."),
+  mensaje: z.string().trim().min(5, "Cuéntanos un poco más (mínimo 5 caracteres).").max(1000, "Máximo 1000 caracteres."),
+  sistema_id: z
+    .string()
+    .trim()
+    .transform((v) => (v === "" ? null : v))
+    .pipe(z.string().uuid().nullable()),
+});
+
+export type ConsultaDatos = z.output<typeof consultaSchema>;

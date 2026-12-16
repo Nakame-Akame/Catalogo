@@ -1,19 +1,20 @@
 import type { NextConfig } from "next";
 
 // Permite mostrar imágenes del bucket público de Supabase con next/image.
-function hostSupabase(): string | null {
+function destinoSupabase() {
   try {
-    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname;
+    const u = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
+    return { protocol: u.protocol.replace(":", "") as "http" | "https", hostname: u.hostname, port: u.port };
   } catch {
     return null;
   }
 }
-const host = hostSupabase();
+const destino = destinoSupabase();
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: host
-      ? [{ protocol: "https", hostname: host, pathname: "/storage/v1/object/public/**" }]
+    remotePatterns: destino
+      ? [{ ...destino, pathname: "/storage/v1/object/public/**" }]
       : [],
   },
   async headers() {
