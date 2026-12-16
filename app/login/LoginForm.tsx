@@ -13,7 +13,7 @@ export default function LoginForm({ next }: { next: string }) {
       <input type="hidden" name="next" value={next} />
       <label className="block text-sm font-medium">
         Correo
-        <input name="email" type="email" autoComplete="username" required className={campo} />
+        <input name="email" type="email" autoComplete="username" required defaultValue={estado.email} className={campo} />
       </label>
       <label className="block text-sm font-medium">
         Contraseña

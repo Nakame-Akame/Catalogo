@@ -28,7 +28,9 @@ export const sistemaSchema = z.object({
     .trim()
     .min(1, "El slug es obligatorio.")
     .max(80, "Máximo 80 caracteres.")
-    .regex(SLUG_REGEX, "Solo minúsculas, números y guiones (ej. sistema-de-inventario)."),
+    .refine((v) => v === "" || SLUG_REGEX.test(v), {
+      error: "Solo minúsculas, números y guiones (ej. sistema-de-inventario).",
+    }),
   categoria: z.enum(CATEGORIAS, { error: "Elige una categoría." }),
   resumen: z.string().trim().min(10, "El resumen debe tener al menos 10 caracteres.").max(200, "Máximo 200 caracteres."),
   descripcion: z.string().trim().max(5000, "Máximo 5000 caracteres."),
