@@ -12,6 +12,7 @@ function destinoSupabase() {
 const destino = destinoSupabase();
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["192.168.1.38"],
   images: {
     remotePatterns: destino
       ? [{ ...destino, pathname: "/storage/v1/object/public/**" }]

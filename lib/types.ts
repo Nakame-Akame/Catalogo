@@ -25,6 +25,7 @@ export type Consulta = {
   empresa: string | null;
   telefono: string;
   mensaje: string;
+  estado: "pendiente" | "atendida" | "archivada";
   created_at: string;
   sistemas: { nombre: string; slug: string } | null;
 };

@@ -57,6 +57,7 @@ Copia [`.env.example`](.env.example) como `.env.local` (este archivo está en `.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Sí | Clave `anon` / *publishable* (pública por diseño; la protección real es RLS) |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | Código de país + número, solo dígitos (Perú: `519XXXXXXXX`). Sin número no se muestra el botón |
 | `NEXT_PUBLIC_SITE_NAME` | No | Nombre de la marca en el encabezado y el título |
+| `NEXT_PUBLIC_SITE_URL` | Para SEO | URL pública sin barra final, por ejemplo `https://tudominio.com` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No | Clave de sitio de Cloudflare Turnstile |
 | `TURNSTILE_SECRET_KEY` | No | Clave secreta de Turnstile. **Solo servidor**, sin prefijo `NEXT_PUBLIC_` |
 
@@ -73,6 +74,7 @@ npm run dev                   # http://localhost:3000
 ```
 
 Otros comandos: `npm run lint`, `npm run build`, `npm run start`.
+Pruebas locales: `npm test`.
 
 ### Primer uso
 
@@ -145,7 +147,7 @@ supabase/             schema.sql y seed.sql
 ## 9. Pendiente / ideas
 
 - Límite de envíos por IP o por tiempo (rate limiting) para las consultas.
-- Aviso por correo o WhatsApp cuando llegue una consulta nueva; marcar consultas como atendidas.
+- Aviso por correo o WhatsApp cuando llegue una consulta nueva.
 - Paginación en `/admin/consultas` (hoy muestra las últimas 200).
 - Reordenar las imágenes de la galería.
 - Cabecera `Content-Security-Policy` (requiere nonces por los scripts de Next.js y Turnstile).
